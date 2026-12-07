@@ -19,6 +19,14 @@ public class CloudDatabaseUpload {
         
         if (!(response instanceof List)) {
             System.err.println("Configuration Sync Failed: Invalid response or Cloud Unreachable.");
+            
+            // Testing purpose only
+            // Reason (WARNING): The following below is only required when the local db is 
+            // directly accesed which is higly not recommended as any changes in local db 
+            // must be from cloud server(parent database), child local db is not supposed to
+            // add or delete data
+            // Update memory cache so UI reflects changes immediately
+            // AppBackend.configMap = loadConfigMap(localDbUrl);
             return; 
         }
 
