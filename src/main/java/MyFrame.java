@@ -128,6 +128,8 @@ class MyFrame extends JFrame implements ActionListener {
         p1.jb1.addActionListener(this);
         p1.jb2.addActionListener(this);
         p1.syncRefresh.addActionListener(this);
+        p1.prevBtn.addActionListener(this); // added code
+        p1.nextBtn.addActionListener(this); // added code
         this.getContentPane().setLayout(new GridBagLayout());
         this.getContentPane().add(p1);
         this.setResizable(false);
@@ -206,8 +208,57 @@ class MyFrame extends JFrame implements ActionListener {
             this.revalidate();
             this.repaint();
         }
+
+        // Filter subjects and change Title (Lab (Sem x) :)
+        // added code ->
+        else if ("prev_sem".equals(cmd) || "next_sem".equals(cmd)) {
+            int maxSem = 8;
+            int step = "next_sem".equals(cmd) ? 1 : -1;
+            
+            int currentSem = 1;
+            String labelText = p1.labLabel.getText();
+            if (labelText.contains("Sem")) {
+                try {
+                    // "Lab (Sem 10)" -> split on "Sem" -> " 10)" -> "10" -> 10
+                    // Replace all non-digits with empty strings
+                    currentSem = Integer.parseInt(labelText.split("(?i)Sem")[1].replaceAll("\\D+", ""));
+                } catch (Exception e) {}
+            } else {
+                String USN = p1.tf2.getText();
+                Map<String,String> stuData = new AppBackend().getData(" ", USN.toUpperCase(), "");
+                currentSem = Integer.parseInt(stuData.getOrDefault("Sem", "1"));
+            }
+
+            int nextSem = currentSem;
+            for (int i = 0; i < maxSem; i++) {
+                nextSem += step;
+                if (nextSem > maxSem) nextSem = 1;
+                if (nextSem < 1) nextSem = maxSem;
+                
+                List<String> newSubjects = HelperFunctions.getSemSubjects(String.valueOf(nextSem));
+                if (newSubjects.size() > 1) { // It has labs other than "OTHERS"
+                    break;
+                }
+            }
+            currentSem = nextSem;
+
+            p1.labLabel.setText("Lab (Sem " + currentSem + ") : ");
+            List<String> newSubjects = HelperFunctions.getSemSubjects(String.valueOf(currentSem));
+            if (newSubjects.size() == 1 && newSubjects.get(0).equals("OTHERS")) {
+                newSubjects.add(0, "No Labs Found");
+            }
+            p1.labSub.setModel(new DefaultComboBoxModel<>(newSubjects.toArray(new String[0])));
+            if (!newSubjects.get(0).equals("No Labs Found")) {
+                p1.labSub.setSelectedIndex(newSubjects.size() - 1);
+            } else {
+                p1.labSub.setSelectedIndex(0);
+            }
+            p1.revalidate();
+            p1.repaint();
+        }
+        // <- added code
     }
-    protected boolean ValueCheck(String usn,String name) {
+    public static boolean ValueCheck(String usn,String name) {
         if(usn.isEmpty() || name.isEmpty() || usn.length() != 10)
             return false;
         String pattern = "^1VI\\d{2}[A-Z]{2}\\d{3}$";

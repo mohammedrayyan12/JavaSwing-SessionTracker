@@ -41,6 +41,10 @@ public class AppBackend {
 
     protected Map<String,String> getData(String name, String usn, String sub) {
 
+        Map<String, String> studentMap = new HashMap<>();
+
+        if (!MyFrame.ValueCheck(usn,name)) return studentMap;
+
         int year = LocalDate.now().getYear() % 2000 - Integer.parseInt(usn.substring(3, 5)) + 1;
         int sem = LocalDate.now().getMonthValue() < 6 ? year * 2 - 2/* even sem */ : year * 2 - 1/* odd */ ;
         int usnNumber = Integer.parseInt(usn.substring(7));
@@ -56,7 +60,6 @@ public class AppBackend {
                 break;
             }
         }
-        Map<String, String> studentMap = new HashMap<>();
 
         
         studentMap.put("name", name);

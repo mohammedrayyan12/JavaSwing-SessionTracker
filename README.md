@@ -42,7 +42,15 @@ Session Tracker is the **client-side** component of a two-part distributed syste
 ### Student Login Screen
 > Appears automatically on Windows startup — students enter Name, USN, and select their lab.
 
-![Login Screen](images/screenshot-login.png)
+![Full-screen Login View](images/screenshot-login.png)
+
+<details>
+<summary>🔍 View zoomed-in form details</summary>
+<br>
+
+![Zoomed Login Form](images/login-form-zoomed.png)
+
+</details>
 
 ### Admin Login
 > Password-protected admin access for managing student records directly from the client.

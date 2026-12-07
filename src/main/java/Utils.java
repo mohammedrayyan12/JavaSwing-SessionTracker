@@ -16,6 +16,7 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
@@ -70,6 +71,25 @@ class HelperFunctions {
         // Show the dialog until background thread is running to avoid user interaction 
         syncDialog.setVisible(true);
     }
+
+    public static List<String> getSemSubjects(String sem) {
+
+        List<String> subjects = AppBackend.configMap.getOrDefault("Subject", new ArrayList<>());
+        List<String> filteredSubjects = new ArrayList<>();
+
+
+        String prefix = sem + ".";  // 1. abc, 2. xyz
+
+        for(String sub: subjects) {
+            if (sub.startsWith(prefix)) {
+                filteredSubjects.add(sub);
+            }
+        }
+
+        filteredSubjects.add("OTHERS");
+
+        return filteredSubjects;
+    } 
 
     public static void refreshSubjects() {
 
