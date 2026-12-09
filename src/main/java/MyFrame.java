@@ -223,19 +223,16 @@ class MyFrame extends JFrame implements ActionListener {
                     // Replace all non-digits with empty strings
                     currentSem = Integer.parseInt(labelText.split("(?i)Sem")[1].replaceAll("\\D+", ""));
                 } catch (Exception e) {}
-            } else {
-                String USN = p1.tf2.getText();
-                Map<String,String> stuData = new AppBackend().getData(" ", USN.toUpperCase(), "");
-                currentSem = Integer.parseInt(stuData.getOrDefault("Sem", "1"));
             }
 
             int nextSem = currentSem;
+            List<String> newSubjects = new ArrayList<>();
             for (int i = 0; i < maxSem; i++) {
                 nextSem += step;
                 if (nextSem > maxSem) nextSem = 1;
                 if (nextSem < 1) nextSem = maxSem;
                 
-                List<String> newSubjects = HelperFunctions.getSemSubjects(String.valueOf(nextSem));
+                newSubjects = HelperFunctions.getSemSubjects(String.valueOf(nextSem));
                 if (newSubjects.size() > 1) { // It has labs other than "OTHERS"
                     break;
                 }
@@ -243,18 +240,8 @@ class MyFrame extends JFrame implements ActionListener {
             currentSem = nextSem;
 
             p1.labLabel.setText("Lab (Sem " + currentSem + ") : ");
-            List<String> newSubjects = HelperFunctions.getSemSubjects(String.valueOf(currentSem));
-            if (newSubjects.size() == 1 && newSubjects.get(0).equals("OTHERS")) {
-                newSubjects.add(0, "No Labs Found");
-            }
-            p1.labSub.setModel(new DefaultComboBoxModel<>(newSubjects.toArray(new String[0])));
-            if (!newSubjects.get(0).equals("No Labs Found")) {
-                p1.labSub.setSelectedIndex(newSubjects.size() - 1);
-            } else {
-                p1.labSub.setSelectedIndex(0);
-            }
-            p1.revalidate();
-            p1.repaint();
+
+            p1.labSub.setSelectedItem("OTHERS");
         }
         // <- added code
     }
