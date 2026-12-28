@@ -92,38 +92,76 @@ Session Tracker is the **client-side** component of a two-part distributed syste
 
 ## 🚀 Getting Started
 
+Follow these steps to set up and run Session Tracker locally.
+
 ### Prerequisites
 
-- **Java JDK 11 or higher**
-- **Windows OS** (auto-start and shutdown service are Windows-specific)
-- **Gradle** (bundled via Gradle Wrapper — no installation needed)
+Before starting, make sure you have:
 
-### Build from Source
+- **Java JDK 11 or higher** installed.
+- **Windows OS** for Windows-specific features such as automatic startup and shutdown detection.
+- **Gradle Wrapper** (included in the repository, so a separate Gradle installation is not required).
+
+To verify your Java installation, run:
 
 ```bash
-# Clone the repository (v2 branch)
+java -version
+```
+
+### 1. Clone the Repository
+
+Clone the `v2` branch:
+
+```bash
 git clone -b v2 https://github.com/mohammedrayyan12/JavaSwing-SessionTracker.git
-cd JavaSwing-SessionTracker
-
-# Compile and run
-./gradlew runApp
-
-# Build the fat JAR
-./gradlew shadowJar
-
-# Run
-java -jar build/libs/JavaSwing-SessionTracker-all.jar
 ```
 
-**Windows users:**
+Navigate to the project directory:
+
 ```bash
-# Use gradlew.bat instead
+cd JavaSwing-SessionTracker
+```
+
+### 2. Run the Application
+
+**Windows (PowerShell or Command Prompt):**
+
+```powershell
 .\gradlew.bat runApp
+```
+
+**Linux / macOS:**
+
+```bash
+./gradlew runApp
+```
+
+### 3. Build the Executable JAR
+
+To generate the application JAR, run:
+
+**Windows:**
+
+```powershell
 .\gradlew.bat shadowJar
+```
+
+**Linux / macOS:**
+
+```bash
+./gradlew shadowJar
+```
+
+### 4. Run the Generated JAR
+
+After the build completes, execute:
+
+```bash
 java -jar build/libs/JavaSwing-SessionTracker-all.jar
 ```
 
----
+**Note:** The automatic startup and background shutdown detection features require additional Windows configuration. Refer to the [Auto-Start & Background Service Setup](#background-windows-service-shutdown-detection) section for details.
+
 
 ## ⚙️ Configuration & Database
 
@@ -181,7 +219,7 @@ Alternatively, add a shortcut to the Windows Startup folder:
 
 ### Background Windows Service (Shutdown Detection)
 
-A separate Windows service must be installed to capture the logout/shutdown time. Refer to the service setup documentation included in the repository. The service writes the shutdown timestamp to the local SQLite database when a system shutdown event is detected.
+A separate [Windows service](https://github.com/CodingMirage/JavaSwing-SessionTracker#step-3--install-inno-setup) must be installed to capture the logout/shutdown time. Refer to the [parent project](https://github.com/CodingMirage/JavaSwing-SessionTracker) for Windows setup details. The service writes the shutdown timestamp to the local SQLite database when a system shutdown event is detected.
 
 ---
 
